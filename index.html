@@ -1,0 +1,1629 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>빅데이터분석기사 필기 커리큘럼 2026</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap");
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      :root {
+        --bg: #0f0f11;
+        --surface: #17171a;
+        --surface2: #1e1e22;
+        --border: rgba(255, 255, 255, 0.08);
+        --border2: rgba(255, 255, 255, 0.14);
+        --text: #e8e8ea;
+        --muted: #7a7a82;
+        --dim: #44444c;
+        --blue: #4a9eff;
+        --blue-bg: rgba(74, 158, 255, 0.1);
+        --green: #3ecf8e;
+        --green-bg: rgba(62, 207, 142, 0.1);
+        --amber: #f5a623;
+        --amber-bg: rgba(245, 166, 35, 0.1);
+        --red: #ff5f57;
+        --red-bg: rgba(255, 95, 87, 0.1);
+        --purple: #9b8afb;
+        --purple-bg: rgba(155, 138, 251, 0.1);
+        --radius: 10px;
+      }
+
+      body {
+        font-family: "Noto Sans KR", sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        min-height: 100vh;
+        padding: 2rem 1rem;
+        line-height: 1.6;
+      }
+
+      .container {
+        max-width: 780px;
+        margin: 0 auto;
+      }
+
+      /* Header */
+      .header {
+        margin-bottom: 2rem;
+      }
+      .header h1 {
+        font-size: 1.5rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        margin-bottom: 0.4rem;
+      }
+      .header p {
+        font-size: 0.8rem;
+        color: var(--muted);
+      }
+      .exam-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 1rem;
+      }
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 12px;
+        border-radius: 99px;
+        font-size: 0.75rem;
+        font-weight: 500;
+        border: 0.5px solid;
+      }
+      .chip-blue {
+        background: var(--blue-bg);
+        color: var(--blue);
+        border-color: rgba(74, 158, 255, 0.25);
+      }
+      .chip-green {
+        background: var(--green-bg);
+        color: var(--green);
+        border-color: rgba(62, 207, 142, 0.25);
+      }
+      .chip-amber {
+        background: var(--amber-bg);
+        color: var(--amber);
+        border-color: rgba(245, 166, 35, 0.25);
+      }
+      .chip-red {
+        background: var(--red-bg);
+        color: var(--red);
+        border-color: rgba(255, 95, 87, 0.25);
+      }
+      .chip-purple {
+        background: var(--purple-bg);
+        color: var(--purple);
+        border-color: rgba(155, 138, 251, 0.25);
+      }
+
+      /* Progress bar */
+      .overall-progress {
+        margin-bottom: 2rem;
+      }
+      .progress-label {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.75rem;
+        color: var(--muted);
+        margin-bottom: 8px;
+      }
+      .progress-track {
+        height: 6px;
+        background: var(--surface2);
+        border-radius: 3px;
+        overflow: hidden;
+      }
+      .progress-fill {
+        height: 100%;
+        border-radius: 3px;
+        background: linear-gradient(90deg, var(--blue), var(--purple));
+        transition: width 0.4s ease;
+      }
+
+      /* Phase tabs */
+      .phase-tabs {
+        display: flex;
+        gap: 6px;
+        margin-bottom: 1.5rem;
+        flex-wrap: wrap;
+      }
+      .tab-btn {
+        padding: 6px 16px;
+        border-radius: 8px;
+        font-size: 0.78rem;
+        font-weight: 500;
+        border: 0.5px solid var(--border2);
+        background: var(--surface);
+        color: var(--muted);
+        cursor: pointer;
+        transition: all 0.15s;
+        font-family: "Noto Sans KR", sans-serif;
+      }
+      .tab-btn:hover {
+        color: var(--text);
+        border-color: var(--border2);
+      }
+      .tab-btn.active {
+        background: var(--surface2);
+        color: var(--text);
+        border-color: var(--border2);
+      }
+      .tab-btn.active.p1 {
+        color: var(--blue);
+        border-color: rgba(74, 158, 255, 0.4);
+        background: var(--blue-bg);
+      }
+      .tab-btn.active.p2 {
+        color: var(--green);
+        border-color: rgba(62, 207, 142, 0.4);
+        background: var(--green-bg);
+      }
+      .tab-btn.active.p3 {
+        color: var(--amber);
+        border-color: rgba(245, 166, 35, 0.4);
+        background: var(--amber-bg);
+      }
+      .tab-btn.active.p4 {
+        color: var(--red);
+        border-color: rgba(255, 95, 87, 0.4);
+        background: var(--red-bg);
+      }
+
+      /* Phase panel */
+      .phase-panel {
+        display: none;
+      }
+      .phase-panel.active {
+        display: block;
+      }
+      .phase-header {
+        margin-bottom: 1.2rem;
+      }
+      .phase-title {
+        font-size: 0.9rem;
+        font-weight: 700;
+        margin-bottom: 4px;
+      }
+      .phase-sub {
+        font-size: 0.75rem;
+        color: var(--muted);
+      }
+
+      /* Week card */
+      .week-card {
+        background: var(--surface);
+        border: 0.5px solid var(--border);
+        border-radius: var(--radius);
+        margin-bottom: 10px;
+        overflow: hidden;
+        transition: border-color 0.15s;
+      }
+      .week-card:hover {
+        border-color: var(--border2);
+      }
+      .week-header {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 14px;
+        border-bottom: 0.5px solid var(--border);
+        background: var(--surface2);
+      }
+      .week-num {
+        font-size: 0.7rem;
+        font-weight: 500;
+        color: var(--muted);
+        font-family: "DM Mono", monospace;
+      }
+      .week-date {
+        font-size: 0.75rem;
+        color: var(--dim);
+        margin-left: auto;
+        font-family: "DM Mono", monospace;
+      }
+      .week-badge {
+        font-size: 0.65rem;
+        font-weight: 500;
+        padding: 1px 7px;
+        border-radius: 4px;
+        border: 0.5px solid;
+      }
+
+      /* Checklist */
+      .checklist {
+        padding: 6px 0;
+      }
+      .check-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 8px 14px;
+        border-bottom: 0.5px solid var(--border);
+        cursor: pointer;
+        transition: background 0.1s;
+        user-select: none;
+      }
+      .check-item:last-child {
+        border-bottom: none;
+      }
+      .check-item:hover {
+        background: rgba(255, 255, 255, 0.02);
+      }
+      .check-item.done .check-label {
+        color: var(--dim);
+        text-decoration: line-through;
+      }
+      .checkbox {
+        width: 16px;
+        height: 16px;
+        border-radius: 4px;
+        border: 0.5px solid var(--border2);
+        background: transparent;
+        flex-shrink: 0;
+        margin-top: 2px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.15s;
+      }
+      .check-item.done .checkbox {
+        background: var(--green);
+        border-color: var(--green);
+      }
+      .checkmark {
+        display: none;
+        width: 10px;
+        height: 10px;
+      }
+      .check-item.done .checkmark {
+        display: block;
+      }
+      .check-label {
+        font-size: 0.83rem;
+        color: var(--text);
+        line-height: 1.5;
+      }
+      .sec-tag {
+        font-size: 0.65rem;
+        font-weight: 500;
+        padding: 1px 6px;
+        border-radius: 3px;
+        border: 0.5px solid;
+        flex-shrink: 0;
+        margin-top: 3px;
+      }
+
+      /* Warn card */
+      .warn-card {
+        background: rgba(245, 166, 35, 0.07);
+        border: 0.5px solid rgba(245, 166, 35, 0.3);
+        border-radius: var(--radius);
+        padding: 12px 14px;
+        margin-bottom: 10px;
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+      }
+      .warn-icon {
+        font-size: 1rem;
+        flex-shrink: 0;
+        margin-top: 1px;
+      }
+      .warn-text {
+        font-size: 0.82rem;
+        color: var(--amber);
+        line-height: 1.6;
+      }
+      .warn-text b {
+        font-weight: 700;
+      }
+
+      /* D-Day card */
+      .dday-card {
+        background: var(--purple-bg);
+        border: 0.5px solid rgba(155, 138, 251, 0.35);
+        border-radius: var(--radius);
+        padding: 20px;
+        text-align: center;
+        margin-top: 12px;
+      }
+      .dday-label {
+        font-size: 0.7rem;
+        color: var(--purple);
+        font-weight: 500;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        margin-bottom: 8px;
+      }
+      .dday-date {
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: var(--purple);
+        font-family: "DM Mono", monospace;
+      }
+      .dday-desc {
+        font-size: 0.78rem;
+        color: var(--muted);
+        margin-top: 6px;
+      }
+
+      /* Tip box */
+      .tip-box {
+        background: var(--surface2);
+        border-radius: var(--radius);
+        padding: 12px 14px;
+        margin-top: 12px;
+        font-size: 0.78rem;
+        color: var(--muted);
+        line-height: 1.8;
+      }
+      .tip-box b {
+        color: var(--text);
+        font-weight: 500;
+      }
+
+      /* Divider */
+      hr {
+        border: none;
+        border-top: 0.5px solid var(--border);
+        margin: 1.5rem 0;
+      }
+
+      /* Score input */
+      .score-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 14px;
+        border-bottom: 0.5px solid var(--border);
+      }
+      .score-row label {
+        font-size: 0.78rem;
+        color: var(--muted);
+        flex: 1;
+      }
+      .score-input {
+        width: 60px;
+        padding: 3px 8px;
+        border-radius: 5px;
+        border: 0.5px solid var(--border2);
+        background: var(--surface2);
+        color: var(--text);
+        font-family: "DM Mono", monospace;
+        font-size: 0.8rem;
+        text-align: center;
+      }
+      .score-badge {
+        font-size: 0.7rem;
+        font-weight: 500;
+        padding: 2px 8px;
+        border-radius: 4px;
+        border: 0.5px solid;
+        min-width: 50px;
+        text-align: center;
+      }
+
+      scrollbar-width: thin;
+      scrollbar-color: var(--surface2) transparent;
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <h1>📊 빅데이터분석기사 필기 커리큘럼</h1>
+        <p>13회차 · 2026년 9월 5일 시험 기준</p>
+        <div class="exam-chips">
+          <span class="chip chip-amber">⚠ 원서접수 08.03~08.07</span>
+          <span class="chip chip-blue">필기 09.05 (토)</span>
+          <span class="chip chip-green">발표 09.23</span>
+          <span class="chip chip-purple">실기 11.28 (토)</span>
+        </div>
+      </div>
+
+      <div class="overall-progress">
+        <div class="progress-label">
+          <span>전체 진도</span>
+          <span id="prog-text">0 / 31 완료</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="prog-fill" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <div class="phase-tabs">
+        <button class="tab-btn active p1" onclick="showPhase(1)">
+          1단계 · 5~6월
+        </button>
+        <button class="tab-btn p2" onclick="showPhase(2)">2단계 · 7월</button>
+        <button class="tab-btn p3" onclick="showPhase(3)">
+          3단계 · 8월 기출
+        </button>
+        <button class="tab-btn p4" onclick="showPhase(4)">
+          4단계 · 9월 마무리
+        </button>
+      </div>
+
+      <!-- Phase 1 -->
+      <div class="phase-panel active" id="panel-1">
+        <div class="phase-header">
+          <div class="phase-title" style="color: var(--blue)">
+            PART 01 + 02 이론 학습
+          </div>
+          <div class="phase-sub">5월 초 ~ 6월 말 · 약 8주 · 하루 1~1.5시간</div>
+        </div>
+
+        <div class="week-card">
+          <div class="week-header">
+            <span class="week-num">1주차</span>
+            <span class="week-badge chip-blue">PART 01</span>
+            <span class="week-date">05.05 ~ 05.11</span>
+          </div>
+          <div class="checklist">
+            <div class="check-item" onclick="toggle(this)" data-id="c1">
+              <div class="checkbox">
+                <svg class="checkmark" viewBox="0 0 10 10" fill="none">
+                  <polyline
+                    points="1.5,5 4,7.5 8.5,2.5"
+                    stroke="white"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+              <span class="sec-tag chip-blue">P01</span>
+              <span class="check-label">Ch01-Sec01 빅데이터 개요 및 활용</span>
+            </div>
+            <div class="check-item" onclick="toggle(this)" data-id="c2">
+              <div class="checkbox">
+                <svg class="checkmark" viewBox="0 0 10 10" fill="none">
+                  <polyline
+                    points="1.5,5 4,7.5 8.5,2.5"
+                    stroke="white"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+              <span class="sec-tag chip-blue">P01</span>
+              <span class="check-label">Ch01-Sec02 빅데이터 기술 및 제도</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="week-card">
+          <div class="week-header">
+            <span class="week-num">2주차</span>
+            <span class="week-badge chip-blue">PART 01</span>
+            <span class="week-date">05.12 ~ 05.18</span>
+          </div>
+          <div class="checklist">
+            <div class="check-item" onclick="toggle(this)" data-id="c3">
+              <div class="checkbox">
+                <svg class="checkmark" viewBox="0 0 10 10" fill="none">
+                  <polyline
+                    points="1.5,5 4,7.5 8.5,2.5"
+                    stroke="white"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+              <span class="sec-tag chip-blue">P01</span>
+              <span class="check-label">Ch02-Sec01 분석 방안 수립</span>
+            </div>
+            <div class="check-item" onclick="toggle(this)" data-id="c4">
+              <div class="checkbox">
+                <svg class="checkmark" viewBox="0 0 10 10" fill="none">
+                  <polyline
+                    points="1.5,5 4,7.5 8.5,2.5"
+                    stroke="white"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+              <span class="sec-tag chip-blue">P01</span>
+              <span class="check-label">Ch02-Sec02 분석 작업 계획</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="week-card">
+          <div class="week-header">
+            <span class="week-num">3주차</span>
+            <span class="week-badge chip-blue">PART 01</span>
+            <span class="week-date">05.19 ~ 05.25</span>
+          </div>
+          <div class="checklist">
+            <div class="check-item" onclick="toggle(this)" data-id="c5">
+              <div class="checkbox">
+                <svg class="checkmark" viewBox="0 0 10 10" fill="none">
+                  <polyline
+                    points="1.5,5 4,7.5 8.5,2.5"
+                    stroke="white"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+              <span class="sec-tag chip-blue">P01</span>
+              <span class="check-label">Ch03-Sec01 데이터 수집 및 전환</span>
+            </div>
+            <div class="check-item" onclick="toggle(this)" data-id="c6">
+              <div class="checkbox">
+                <svg class="checkmark" viewBox="0 0 10 10" fill="none">
+                  <polyline
+                    points="1.5,5 4,7.5 8.5,2.5"
+                    stroke="white"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+              <span class="sec-tag chip-blue">P01</span>
+              <span class="check-label">Ch03-Sec02 데이터 적재 및 저장</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="week-card" style="border-color: rgba(74, 158, 255, 0.25)">
+          <div class="week-header" style="background: var(--blue-bg)">
+            <span class="week-num" style="color: var(--blue)"
+              >4주차 · 복습</span
+            >
+            <span class="week-date">05.26 ~ 06.01</span>
+          </div>
+          <div class="checklist">
+            <div class="check-item" onclick="toggle(this)" data-id="c7">
+              <div class="checkbox">
+                <svg class="checkmark" viewBox="0 0 10 10" fill="none">
+                  <polyline
+                    points="1.5,5 4,7.5 8.5,2.5"
+                    stroke="white"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+              <span class="sec-tag chip-blue">복습</span>
+              <span class="check-label"
+                >P01 전체 오답 정리 + 단원별 기출 풀기</span
+              >
+            </div>
+            <div class="check-item" onclick="toggle(this)" data-id="c8">
+              <div class="checkbox">
+                <svg class="checkmark" viewBox="0 0 10 10" fill="none">
+                  <polyline
+                    points="1.5,5 4,7.5 8.5,2.5"
+                    stroke="white"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+              <span class="sec-tag chip-blue">복습</span>
+              <span class="check-label">암기 항목 플래시카드 만들기</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="week-card">
+          <div class="week-header">
+            <span class="week-num">5주차</span>
+            <span class="week-badge chip-green">PART 02</span>
+            <span class="week-date">06.02 ~ 06.08</span>
+          </div>
+          <div class="checklist">
+            <div class="check-item" onclick="toggle(this)" data-id="c9">
+              <div class="checkbox">
+                <svg class="checkmark" viewBox="0 0 10 10" fill="none">
+                  <polyline
+                    points="1.5,5 4,7.5 8.5,2.5"
+                    stroke="white"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+              <span class="sec-tag chip-green">P02</span>
+              <span class="check-label">Ch01-Sec01 데이터 정제</span>
+            </div>
+            <div class="check-item" onclick="toggle(this)" data-id="c10">
+              <div class="checkbox">
+                <svg class="checkmark" viewBox="0 0 10 10" fill="none">
+                  <polyline
+                    points="1.5,5 4,7.5 8.5,2.5"
+                    stroke="white"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+              <span class="sec-tag chip-green">P02</span>
+              <span class="check-label">Ch01-Sec02 분석 변수 처리</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="week-card">
+          <div class="week-header">
+            <span class="week-num">6주차</span>
+            <span class="week-badge chip-green">PART 02</span>
+            <span class="week-date">06.09 ~ 06.15</span>
+          </div>
+          <div class="checklist">
+            <div class="check-item" onclick="toggle(this)" data-id="c11">
+              <div class="checkbox">
+                <svg class="checkmark" viewBox="0 0 10 10" fill="none">
+                  <polyline
+                    points="1.5,5 4,7.5 8.5,2.5"
+                    stroke="white"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+              <span class="sec-tag chip-green">P02</span>
+              <span class="check-label">Ch02-Sec01 데이터 탐색의 기초</span>
+            </div>
+            <div class="check-item" onclick="toggle(this)" data-id="c12">
+              <div class="checkbox">
+                <svg class="checkmark" viewBox="0 0 10 10" fill="none">
+                  <polyline
+                    points="1.5,5 4,7.5 8.5,2.5"
+                    stroke="white"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+              <span class="sec-tag chip-green">P02</span>
+              <span class="check-label">Ch02-Sec02 고급 데이터 탐색</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="week-card">
+          <div class="week-header">
+            <span class="week-num">7주차</span>
+            <span class="week-badge chip-green">PART 02</span>
+            <span class="week-date">06.16 ~ 06.22</span>
+          </div>
+          <div class="checklist">
+            <div class="check-item" onclick="toggle(this)" data-id="c13">
+              <div class="checkbox">
+                <svg class="checkmark" viewBox="0 0 10 10" fill="none">
+                  <polyline
+                    points="1.5,5 4,7.5 8.5,2.5"
+                    stroke="white"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+              <span class="sec-tag chip-green">P02</span>
+              <span class="check-label">Ch03-Sec01 기술통계</span>
+            </div>
+            <div class="check-item" onclick="toggle(this)" data-id="c14">
+              <div class="checkbox">
+                <svg class="checkmark" viewBox="0 0 10 10" fill="none">
+                  <polyline
+                    points="1.5,5 4,7.5 8.5,2.5"
+                    stroke="white"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+              <span class="sec-tag chip-green">P02</span>
+              <span class="check-label">Ch03-Sec02 추론통계</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="week-card" style="border-color: rgba(62, 207, 142, 0.25)">
+          <div class="week-header" style="background: var(--green-bg)">
+            <span class="week-num" style="color: var(--green)"
+              >8주차 · 복습</span
+            >
+            <span class="week-date">06.23 ~ 06.30</span>
+          </div>
+          <div class="checklist">
+            <div class="check-item" onclick="toggle(this)" data-id="c15">
+              <div class="checkbox">
+                <svg class="checkmark" viewBox="0 0 10 10" fill="none">
+                  <polyline
+                    points="1.5,5 4,7.5 8.5,2.5"
+                    stroke="white"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+              <span class="sec-tag chip-green">복습</span>
+              <span class="check-label"
+                >P02 전체 오답 정리 + 통계 공식 암기</span
+              >
+            </div>
+            <div class="check-item" onclick="toggle(this)" data-id="c16">
+              <div class="checkbox">
+                <svg class="checkmark" viewBox="0 0 10 10" fill="none">
+                  <polyline
+                    points="1.5,5 4,7.5 8.5,2.5"
+                    stroke="white"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+              <span class="sec-tag chip-green">복습</span>
+              <span class="check-label">P01 + P02 혼합 기출문제 풀기</span>
+            </div>
+          </div>
+        </div>
+        <div class="tip-box">
+          <b>공부법</b> : 섹션 읽기(30분) → 요점 정리(20분) → 기출 풀기(20분).
+          통계 파트(P02 Ch03)는 암기보다 개념 이해 우선 — 추후 기출로 반복하면서
+          굳혀도 됨.
+        </div>
+      </div>
+
+      <!-- Phase 2 -->
+      <div class="phase-panel" id="panel-2">
+        <div class="phase-header">
+          <div class="phase-title" style="color: var(--green)">
+            PART 03 + 04 이론 학습
+          </div>
+          <div class="phase-sub">7월 · 약 4주 · 하루 1.5~2시간</div>
+        </div>
+
+        <div class="week-card">
+          <div class="week-header">
+            <span class="week-num">9주차</span>
+            <span class="week-badge chip-amber">PART 03</span>
+            <span class="week-date">07.01 ~ 07.07</span>
+          </div>
+          <div class="checklist">
+            <div class="check-item" onclick="toggle(this)" data-id="c17">
+              <div class="checkbox">
+                <svg class="checkmark" viewBox="0 0 10 10" fill="none">
+                  <polyline
+                    points="1.5,5 4,7.5 8.5,2.5"
+                    stroke="white"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+              <span class="sec-tag chip-amber">P03</span>
+              <span class="check-label">Ch01-Sec01 분석 절차 수립</span>
+            </div>
+            <div class="check-item" onclick="toggle(this)" data-id="c18">
+              <div class="checkbox">
+                <svg class="checkmark" viewBox="0 0 10 10" fill="none">
+                  <polyline
+                    points="1.5,5 4,7.5 8.5,2.5"
+                    stroke="white"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+              <span class="sec-tag chip-amber">P03</span>
+              <span class="check-label">Ch01-Sec02 분석 환경 구축</span>
+            </div>
+            <div class="check-item" onclick="toggle(this)" data-id="c19">
+              <div class="checkbox">
+                <svg class="checkmark" viewBox="0 0 10 10" fill="none">
+                  <polyline
+                    points="1.5,5 4,7.5 8.5,2.5"
+                    stroke="white"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+              <span class="sec-tag chip-amber">P03</span>
+              <span class="check-label"
+                >Ch02-Sec01 분석기법 🔴 출제 비중 높음</span
+              >
+            </div>
+          </div>
+        </div>
+
+        <div class="week-card">
+          <div class="week-header">
+            <span class="week-num">10주차</span>
+            <span class="week-badge chip-amber">PART 03+04</span>
+            <span class="week-date">07.08 ~ 07.14</span>
+          </div>
+          <div class="checklist">
+            <div class="check-item" onclick="toggle(this)" data-id="c20">
+              <div class="checkbox">
+                <svg class="checkmark" viewBox="0 0 10 10" fill="none">
+                  <polyline
+                    points="1.5,5 4,7.5 8.5,2.5"
+                    stroke="white"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+              <span class="sec-tag chip-amber">P03</span>
+              <span class="check-label"
+                >Ch02-Sec02 고급 분석기법 🔴 출제 비중 높음</span
+              >
+            </div>
+            <div class="check-item" onclick="toggle(this)" data-id="c21">
+              <div class="checkbox">
+                <svg class="checkmark" viewBox="0 0 10 10" fill="none">
+                  <polyline
+                    points="1.5,5 4,7.5 8.5,2.5"
+                    stroke="white"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+              <span class="sec-tag chip-red">P04</span>
+              <span class="check-label">Ch01-Sec01 분석모형 평가</span>
+            </div>
+            <div class="check-item" onclick="toggle(this)" data-id="c22">
+              <div class="checkbox">
+                <svg class="checkmark" viewBox="0 0 10 10" fill="none">
+                  <polyline
+                    points="1.5,5 4,7.5 8.5,2.5"
+                    stroke="white"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+              <span class="sec-tag chip-red">P04</span>
+              <span class="check-label">Ch01-Sec02 분석모형 개선</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="week-card">
+          <div class="week-header">
+            <span class="week-num">11주차</span>
+            <span class="week-badge chip-red">PART 04</span>
+            <span class="week-date">07.15 ~ 07.21</span>
+          </div>
+          <div class="checklist">
+            <div class="check-item" onclick="toggle(this)" data-id="c23">
+              <div class="checkbox">
+                <svg class="checkmark" viewBox="0 0 10 10" fill="none">
+                  <polyline
+                    points="1.5,5 4,7.5 8.5,2.5"
+                    stroke="white"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+              <span class="sec-tag chip-red">P04</span>
+              <span class="check-label">Ch02-Sec01 분석결과 해석</span>
+            </div>
+            <div class="check-item" onclick="toggle(this)" data-id="c24">
+              <div class="checkbox">
+                <svg class="checkmark" viewBox="0 0 10 10" fill="none">
+                  <polyline
+                    points="1.5,5 4,7.5 8.5,2.5"
+                    stroke="white"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+              <span class="sec-tag chip-red">P04</span>
+              <span class="check-label">Ch02-Sec02 분석결과 시각화</span>
+            </div>
+            <div class="check-item" onclick="toggle(this)" data-id="c25">
+              <div class="checkbox">
+                <svg class="checkmark" viewBox="0 0 10 10" fill="none">
+                  <polyline
+                    points="1.5,5 4,7.5 8.5,2.5"
+                    stroke="white"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+              <span class="sec-tag chip-red">P04</span>
+              <span class="check-label">Ch02-Sec03 분석결과 활용</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="week-card" style="border-color: rgba(245, 166, 35, 0.25)">
+          <div class="week-header" style="background: var(--amber-bg)">
+            <span class="week-num" style="color: var(--amber)"
+              >12주차 · 총복습</span
+            >
+            <span class="week-date">07.22 ~ 07.31</span>
+          </div>
+          <div class="checklist">
+            <div class="check-item" onclick="toggle(this)" data-id="c26">
+              <div class="checkbox">
+                <svg class="checkmark" viewBox="0 0 10 10" fill="none">
+                  <polyline
+                    points="1.5,5 4,7.5 8.5,2.5"
+                    stroke="white"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+              <span class="sec-tag chip-amber">복습</span>
+              <span class="check-label">P03 + P04 오답 정리</span>
+            </div>
+            <div class="check-item" onclick="toggle(this)" data-id="c27">
+              <div class="checkbox">
+                <svg class="checkmark" viewBox="0 0 10 10" fill="none">
+                  <polyline
+                    points="1.5,5 4,7.5 8.5,2.5"
+                    stroke="white"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+              <span class="sec-tag chip-amber">복습</span>
+              <span class="check-label">PART 01~04 전체 요약본 1회독</span>
+            </div>
+            <div class="check-item" onclick="toggle(this)" data-id="c28">
+              <div class="checkbox">
+                <svg class="checkmark" viewBox="0 0 10 10" fill="none">
+                  <polyline
+                    points="1.5,5 4,7.5 8.5,2.5"
+                    stroke="white"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+              <span class="sec-tag chip-purple">기출</span>
+              <span class="check-label">기출문제 10회 첫 풀기 (실력 점검)</span>
+            </div>
+          </div>
+        </div>
+        <div class="tip-box">
+          <b>P03 분석기법</b>이 가장 어렵고 출제 비중도 <b>높음</b>. ML
+          알고리즘(회귀·분류·군집·앙상블)은 수식보다 흐름 중심으로 이해 먼저.
+        </div>
+      </div>
+
+      <!-- Phase 3 -->
+      <div class="phase-panel" id="panel-3">
+        <div class="phase-header">
+          <div class="phase-title" style="color: var(--amber)">
+            기출문제 집중 풀이
+          </div>
+          <div class="phase-sub">
+            8월 · 4주 · 하루 2시간 · 타이머 120분 실전 조건
+          </div>
+        </div>
+
+        <div class="warn-card">
+          <span class="warn-icon">⚠️</span>
+          <span class="warn-text"
+            ><b>08.03 (월) ~ 08.07 (금) 원서 접수</b><br />큐넷(q-net.or.kr)에서
+            접수 — 이 기간 놓치면 13회차 응시 불가</span
+          >
+        </div>
+
+        <div class="week-card">
+          <div class="week-header">
+            <span class="week-num">13주차</span>
+            <span class="week-badge chip-purple">기출</span>
+            <span class="week-date">08.01 ~ 08.07</span>
+          </div>
+          <div class="checklist">
+            <div
+              class="check-item"
+              onclick="toggle(this)"
+              data-id="cx1"
+              style="gap: 6px"
+            >
+              <div class="checkbox">
+                <svg class="checkmark" viewBox="0 0 10 10" fill="none">
+                  <polyline
+                    points="1.5,5 4,7.5 8.5,2.5"
+                    stroke="white"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+              <span class="sec-tag chip-purple">기출</span>
+              <span class="check-label" style="flex: 1"
+                >기출문제 10회 풀기 + 오답 분석</span
+              >
+              <input
+                class="score-input"
+                type="number"
+                min="0"
+                max="100"
+                placeholder="점수"
+                onclick="event.stopPropagation()"
+                oninput="updateScore(this, 's10')"
+              />
+              <span class="score-badge chip-purple" id="s10">-</span>
+            </div>
+            <div
+              class="check-item"
+              onclick="toggle(this)"
+              data-id="cx2"
+              style="gap: 6px"
+            >
+              <div class="checkbox">
+                <svg class="checkmark" viewBox="0 0 10 10" fill="none">
+                  <polyline
+                    points="1.5,5 4,7.5 8.5,2.5"
+                    stroke="white"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+              <span class="sec-tag chip-purple">기출</span>
+              <span class="check-label" style="flex: 1"
+                >기출문제 09회 풀기 + 오답 분석</span
+              >
+              <input
+                class="score-input"
+                type="number"
+                min="0"
+                max="100"
+                placeholder="점수"
+                onclick="event.stopPropagation()"
+                oninput="updateScore(this, 's9')"
+              />
+              <span class="score-badge chip-purple" id="s9">-</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="week-card">
+          <div class="week-header">
+            <span class="week-num">14주차</span>
+            <span class="week-badge chip-purple">기출</span>
+            <span class="week-date">08.08 ~ 08.14</span>
+          </div>
+          <div class="checklist">
+            <div
+              class="check-item"
+              onclick="toggle(this)"
+              data-id="cx3"
+              style="gap: 6px"
+            >
+              <div class="checkbox">
+                <svg class="checkmark" viewBox="0 0 10 10" fill="none">
+                  <polyline
+                    points="1.5,5 4,7.5 8.5,2.5"
+                    stroke="white"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+              <span class="sec-tag chip-purple">기출</span>
+              <span class="check-label" style="flex: 1"
+                >기출문제 08회 풀기 + 오답 분석</span
+              >
+              <input
+                class="score-input"
+                type="number"
+                min="0"
+                max="100"
+                placeholder="점수"
+                onclick="event.stopPropagation()"
+                oninput="updateScore(this, 's8')"
+              />
+              <span class="score-badge chip-purple" id="s8">-</span>
+            </div>
+            <div
+              class="check-item"
+              onclick="toggle(this)"
+              data-id="cx4"
+              style="gap: 6px"
+            >
+              <div class="checkbox">
+                <svg class="checkmark" viewBox="0 0 10 10" fill="none">
+                  <polyline
+                    points="1.5,5 4,7.5 8.5,2.5"
+                    stroke="white"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+              <span class="sec-tag chip-purple">기출</span>
+              <span class="check-label" style="flex: 1"
+                >기출문제 07회 풀기 + 오답 분석</span
+              >
+              <input
+                class="score-input"
+                type="number"
+                min="0"
+                max="100"
+                placeholder="점수"
+                onclick="event.stopPropagation()"
+                oninput="updateScore(this, 's7')"
+              />
+              <span class="score-badge chip-purple" id="s7">-</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="week-card">
+          <div class="week-header">
+            <span class="week-num">15주차</span>
+            <span class="week-badge chip-purple">기출</span>
+            <span class="week-date">08.15 ~ 08.21</span>
+          </div>
+          <div class="checklist">
+            <div
+              class="check-item"
+              onclick="toggle(this)"
+              data-id="cx5"
+              style="gap: 6px"
+            >
+              <div class="checkbox">
+                <svg class="checkmark" viewBox="0 0 10 10" fill="none">
+                  <polyline
+                    points="1.5,5 4,7.5 8.5,2.5"
+                    stroke="white"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+              <span class="sec-tag chip-purple">기출</span>
+              <span class="check-label" style="flex: 1"
+                >기출문제 06회 풀기 + 오답 분석</span
+              >
+              <input
+                class="score-input"
+                type="number"
+                min="0"
+                max="100"
+                placeholder="점수"
+                onclick="event.stopPropagation()"
+                oninput="updateScore(this, 's6')"
+              />
+              <span class="score-badge chip-purple" id="s6">-</span>
+            </div>
+            <div
+              class="check-item"
+              onclick="toggle(this)"
+              data-id="cx6"
+              style="gap: 6px"
+            >
+              <div class="checkbox">
+                <svg class="checkmark" viewBox="0 0 10 10" fill="none">
+                  <polyline
+                    points="1.5,5 4,7.5 8.5,2.5"
+                    stroke="white"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+              <span class="sec-tag chip-purple">기출</span>
+              <span class="check-label" style="flex: 1"
+                >기출문제 05회 풀기 + 오답 분석</span
+              >
+              <input
+                class="score-input"
+                type="number"
+                min="0"
+                max="100"
+                placeholder="점수"
+                onclick="event.stopPropagation()"
+                oninput="updateScore(this, 's5')"
+              />
+              <span class="score-badge chip-purple" id="s5">-</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="week-card">
+          <div class="week-header">
+            <span class="week-num">16주차</span>
+            <span class="week-badge chip-purple">기출</span>
+            <span class="week-date">08.22 ~ 08.28</span>
+          </div>
+          <div class="checklist">
+            <div
+              class="check-item"
+              onclick="toggle(this)"
+              data-id="cx7"
+              style="gap: 6px"
+            >
+              <div class="checkbox">
+                <svg class="checkmark" viewBox="0 0 10 10" fill="none">
+                  <polyline
+                    points="1.5,5 4,7.5 8.5,2.5"
+                    stroke="white"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+              <span class="sec-tag chip-purple">기출</span>
+              <span class="check-label" style="flex: 1"
+                >기출문제 04회 풀기 + 오답 분석</span
+              >
+              <input
+                class="score-input"
+                type="number"
+                min="0"
+                max="100"
+                placeholder="점수"
+                onclick="event.stopPropagation()"
+                oninput="updateScore(this, 's4a')"
+              />
+              <span class="score-badge chip-purple" id="s4a">-</span>
+            </div>
+            <div
+              class="check-item"
+              onclick="toggle(this)"
+              data-id="cx8"
+              style="gap: 6px"
+            >
+              <div class="checkbox">
+                <svg class="checkmark" viewBox="0 0 10 10" fill="none">
+                  <polyline
+                    points="1.5,5 4,7.5 8.5,2.5"
+                    stroke="white"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+              <span class="sec-tag chip-purple">기출</span>
+              <span class="check-label" style="flex: 1"
+                >기출문제 04회(B) 풀기 + 오답 분석</span
+              >
+              <input
+                class="score-input"
+                type="number"
+                min="0"
+                max="100"
+                placeholder="점수"
+                onclick="event.stopPropagation()"
+                oninput="updateScore(this, 's4b')"
+              />
+              <span class="score-badge chip-purple" id="s4b">-</span>
+            </div>
+            <div class="check-item" onclick="toggle(this)" data-id="cx9">
+              <div class="checkbox">
+                <svg class="checkmark" viewBox="0 0 10 10" fill="none">
+                  <polyline
+                    points="1.5,5 4,7.5 8.5,2.5"
+                    stroke="white"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+              <span class="sec-tag chip-amber">복습</span>
+              <span class="check-label">오답 많은 단원 교재 재정독</span>
+            </div>
+          </div>
+        </div>
+        <div class="tip-box">
+          <b>점수 기준</b> : 70점↑ 합격권 안정 / 60~70점 취약단원 재복습 / 60점↓
+          <b>점수 기준</b> : 기출 풀이 방법해당 PART 재정독 필요 시험지 출력 or
+          타이머 맞추고 실전처럼 풀기 (80문항 · 120분) → 채점 → 오답 문항만 교재
+          해당 섹션으로 돌아가기.
+        </div>
+      </div>
+
+      <!-- Phase 4 -->
+      <div class="phase-panel" id="panel-4">
+        <div class="phase-header">
+          <div class="phase-title" style="color: var(--red)">
+            모의고사 + 최종 마무리
+          </div>
+          <div class="phase-sub">8월 말 ~ 9월 5일 · 실전 조건 고수</div>
+        </div>
+
+        <div class="week-card">
+          <div class="week-header">
+            <span class="week-num">17주차</span>
+            <span class="week-badge chip-red">모의고사</span>
+            <span class="week-date">08.29 ~ 09.02</span>
+          </div>
+          <div class="checklist">
+            <div
+              class="check-item"
+              onclick="toggle(this)"
+              data-id="cm1"
+              style="gap: 6px"
+            >
+              <div class="checkbox">
+                <svg class="checkmark" viewBox="0 0 10 10" fill="none">
+                  <polyline
+                    points="1.5,5 4,7.5 8.5,2.5"
+                    stroke="white"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+              <span class="sec-tag chip-red">모의</span>
+              <span class="check-label" style="flex: 1"
+                >실전 모의고사 01회 (타이머 120분)</span
+              >
+              <input
+                class="score-input"
+                type="number"
+                min="0"
+                max="100"
+                placeholder="점수"
+                onclick="event.stopPropagation()"
+                oninput="updateScore(this, 'sm1')"
+              />
+              <span class="score-badge chip-red" id="sm1">-</span>
+            </div>
+            <div
+              class="check-item"
+              onclick="toggle(this)"
+              data-id="cm2"
+              style="gap: 6px"
+            >
+              <div class="checkbox">
+                <svg class="checkmark" viewBox="0 0 10 10" fill="none">
+                  <polyline
+                    points="1.5,5 4,7.5 8.5,2.5"
+                    stroke="white"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+              <span class="sec-tag chip-red">모의</span>
+              <span class="check-label" style="flex: 1"
+                >실전 모의고사 02회 (타이머 120분)</span
+              >
+              <input
+                class="score-input"
+                type="number"
+                min="0"
+                max="100"
+                placeholder="점수"
+                onclick="event.stopPropagation()"
+                oninput="updateScore(this, 'sm2')"
+              />
+              <span class="score-badge chip-red" id="sm2">-</span>
+            </div>
+            <div
+              class="check-item"
+              onclick="toggle(this)"
+              data-id="cm3"
+              style="gap: 6px"
+            >
+              <div class="checkbox">
+                <svg class="checkmark" viewBox="0 0 10 10" fill="none">
+                  <polyline
+                    points="1.5,5 4,7.5 8.5,2.5"
+                    stroke="white"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+              <span class="sec-tag chip-red">모의</span>
+              <span class="check-label" style="flex: 1"
+                >실전 모의고사 03회 (타이머 120분)</span
+              >
+              <input
+                class="score-input"
+                type="number"
+                min="0"
+                max="100"
+                placeholder="점수"
+                onclick="event.stopPropagation()"
+                oninput="updateScore(this, 'sm3')"
+              />
+              <span class="score-badge chip-red" id="sm3">-</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="week-card" style="border-color: rgba(255, 95, 87, 0.3)">
+          <div class="week-header" style="background: var(--red-bg)">
+            <span class="week-num" style="color: var(--red)">최종 정리</span>
+            <span class="week-date">09.03 ~ 09.04</span>
+          </div>
+          <div class="checklist">
+            <div class="check-item" onclick="toggle(this)" data-id="cm4">
+              <div class="checkbox">
+                <svg class="checkmark" viewBox="0 0 10 10" fill="none">
+                  <polyline
+                    points="1.5,5 4,7.5 8.5,2.5"
+                    stroke="white"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+              <span class="sec-tag chip-red">정리</span>
+              <span class="check-label">전체 오답노트 마지막 1회독</span>
+            </div>
+            <div class="check-item" onclick="toggle(this)" data-id="cm5">
+              <div class="checkbox">
+                <svg class="checkmark" viewBox="0 0 10 10" fill="none">
+                  <polyline
+                    points="1.5,5 4,7.5 8.5,2.5"
+                    stroke="white"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+              <span class="sec-tag chip-red">정리</span>
+              <span class="check-label">암기 공식 + 용어 최종 확인</span>
+            </div>
+            <div class="check-item" onclick="toggle(this)" data-id="cm6">
+              <div class="checkbox">
+                <svg class="checkmark" viewBox="0 0 10 10" fill="none">
+                  <polyline
+                    points="1.5,5 4,7.5 8.5,2.5"
+                    stroke="white"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+              <span class="sec-tag chip-amber">컨디션</span>
+              <span class="check-label"
+                >09.04 저녁 — 새 공부 금지, 컨디션 관리</span
+              >
+            </div>
+          </div>
+        </div>
+
+        <div class="dday-card">
+          <div class="dday-label">D-Day</div>
+          <div class="dday-date">2026. 09. 05 (토)</div>
+          <div class="dday-desc">
+            빅데이터분석기사 필기 시험 · 80문항 · 120분 · 60점 이상 합격
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const STORAGE_KEY = "bigdata_curriculum_2026";
+      const total = 31;
+
+      function loadState() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+        } catch {
+          return {};
+        }
+      }
+      function saveState(state) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      }
+
+      function toggle(el) {
+        const id = el.dataset.id;
+        const state = loadState();
+        const done = !el.classList.contains("done");
+        el.classList.toggle("done", done);
+        state[id] = done;
+        saveState(state);
+        updateProgress();
+      }
+
+      function updateScore(input, badgeId) {
+        const v = parseInt(input.value);
+        const badge = document.getElementById(badgeId);
+        if (isNaN(v) || input.value === "") {
+          badge.textContent = "-";
+          badge.className = "score-badge chip-purple";
+          return;
+        }
+        badge.textContent = v + "점";
+        if (v >= 70) {
+          badge.className = "score-badge chip-green";
+        } else if (v >= 60) {
+          badge.className = "score-badge chip-amber";
+        } else {
+          badge.className = "score-badge chip-red";
+        }
+      }
+
+      function updateProgress() {
+        const state = loadState();
+        const done = Object.values(state).filter(Boolean).length;
+        const pct = Math.round((done / total) * 100);
+        document.getElementById("prog-text").textContent =
+          done + " / " + total + " 완료";
+        document.getElementById("prog-fill").style.width = pct + "%";
+      }
+
+      function showPhase(n) {
+        document
+          .querySelectorAll(".phase-panel")
+          .forEach((p) => p.classList.remove("active"));
+        document
+          .querySelectorAll(".tab-btn")
+          .forEach((t) => t.classList.remove("active"));
+        document.getElementById("panel-" + n).classList.add("active");
+        const tabs = document.querySelectorAll(".tab-btn");
+        tabs[n - 1].classList.add("active");
+      }
+
+      // Restore state on load
+      window.addEventListener("DOMContentLoaded", () => {
+        const state = loadState();
+        document.querySelectorAll(".check-item[data-id]").forEach((el) => {
+          if (state[el.dataset.id]) el.classList.add("done");
+        });
+        updateProgress();
+      });
+    </script>
+  </body>
+</html>
